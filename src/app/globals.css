@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-surface-hover: var(--bg-surface-hover);
+  --color-bg-glass: var(--bg-glass);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-hover: var(--accent-primary-hover);
+  --color-accent-on-primary: var(--accent-on-primary);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-gold-text: var(--accent-gold-text);
+  --color-status-available: var(--status-available);
+  --color-led-green: var(--led-green);
+  --color-led-cyan: var(--led-cyan);
+  --color-led-amber: var(--led-amber);
+  --color-led-coral: var(--led-coral);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Seven-segment instrument panel */
+  --bg-canvas: #0B0D0F;
+  --bg-surface: #12161A;
+  --bg-surface-hover: #1B2127;
+  --bg-glass: rgba(11, 13, 15, 0.94);
+
+  --text-primary: #F2F4F7;
+  --text-secondary: #A3ADB8;
+  --text-muted: #85909C;
+  --border-subtle: #232930;
+  --border-strong: #3A4350;
+
+  --accent-primary: #22E58A;
+  --accent-primary-hover: #6CF2B0;
+  --accent-on-primary: #0B0D0F;
+  --accent-gold: #F5A623;
+  --accent-gold-text: #F5A623;
+  --status-available: #22E58A;
+
+  --led-green: #22E58A;
+  --led-cyan: #38BDF8;
+  --led-amber: #F5A623;
+  --led-coral: #F45B69;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none !important;
+  }
+}
+
+/* Hover effects isolated to pointer-capable devices */
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface {
+    transition: background-color 120ms cubic-bezier(0.19, 1, 0.22, 1),
+      border-color 120ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .hover-surface:hover {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-strong);
+  }
+
+  .hover-lift {
+    transition: transform 150ms cubic-bezier(0.19, 1, 0.22, 1),
+      border-color 120ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+  }
+
+  .led-text {
+    transition: color 120ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .led-text:hover {
+    color: var(--accent-primary);
+  }
+
+  .led-bg {
+    transition: background-color 120ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .led-bg:hover {
+    background-color: var(--accent-primary);
+    color: var(--accent-on-primary);
+  }
+}
+
+/* Instrument borders define panel separation; no tiled grid decoration. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: instrument-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 8% cover 32%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes instrument-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      height: 2px;
+      width: 100%;
+      transform-origin: left;
+      transform: scaleX(0);
+      background-color: var(--accent-primary);
+      animation: reading-progress linear both;
+      animation-timeline: scroll();
+      pointer-events: none;
+    }
+  }
+}
+
+@keyframes reading-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
