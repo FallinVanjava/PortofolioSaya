@@ -16,9 +16,20 @@ const mono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Fadhil Noufal Isdy · Portofolio",
+  metadataBase: new URL("https://fadhilnoufal.my.id"),
+  title: "Fadhil Noufal Isdy | Software Developer",
   description:
-    "Portofolio bilingual Fadhil Noufal Isdy. Proyek perangkat lunak: KAINARA, DompetKu, Todoo, dan Saham Indonesia Live.",
+    "Portofolio Fadhil Noufal Isdy, software developer dari Bandar Lampung. Lihat proyek web, aplikasi mobile, dan sistem yang saya bangun.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Fadhil Noufal Isdy | Software Developer",
+    description:
+      "Portofolio proyek web, aplikasi mobile, dan sistem oleh Fadhil Noufal Isdy.",
+    url: "https://fadhilnoufal.my.id",
+    siteName: "Fadhil Noufal Isdy",
+    locale: "id_ID",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
