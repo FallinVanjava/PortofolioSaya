@@ -52,7 +52,7 @@ export const ui = {
   },
   hero: {
     intro: { id: "Pengenalan", en: "Introduction" },
-    inspect: { id: "Lihat Proyek", en: "Inspect Projects" },
+    inspect: { id: "Lihat Direktori Proyek", en: "Browse Project Directory" },
     quickSearch: { id: "Pencarian Cepat", en: "Quick Search" },
     slots: { id: "Slot Proyek Aktif", en: "Active Project Slots" },
     slotsHint: { id: "Pilih slot untuk membuka studi kasus", en: "Select a slot to open its case study" },

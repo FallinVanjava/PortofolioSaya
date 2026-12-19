@@ -11,10 +11,12 @@ interface PointerTarget {
 
 function InstrumentSculpture({
   pointerTarget,
+  touchRotation,
   reducedMotion,
   isVisible,
 }: {
   pointerTarget: React.RefObject<PointerTarget>;
+  touchRotation: React.RefObject<PointerTarget>;
   reducedMotion: boolean;
   isVisible: boolean;
 }) {
@@ -31,8 +33,9 @@ function InstrumentSculpture({
     if (!group || reducedMotion || !isVisible) return;
 
     const target = pointerTarget.current;
-    const baseRotX = 0.25 + target.y * 0.42;
-    const baseRotY = -0.35 + target.x * 0.55;
+    const touch = touchRotation.current;
+    const baseRotX = 0.25 + target.y * 0.42 + touch.x;
+    const baseRotY = -0.35 + target.x * 0.55 + touch.y;
     const step = Math.min(1, delta * 5.5);
     const dx = baseRotX - group.rotation.x;
     const dy = baseRotY - group.rotation.y;
@@ -64,6 +67,8 @@ function InstrumentSculpture({
 export function HeroScene() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const pointerTarget = useRef<PointerTarget>({ x: 0, y: 0 });
+  const touchRotation = useRef<PointerTarget>({ x: 0, y: 0 });
+  const touchStart = useRef<PointerTarget>({ x: 0, y: 0 });
   const invalidateRef = useRef<(() => void) | null>(null);
   const [isVisible, setIsVisible] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -100,13 +105,34 @@ export function HeroScene() {
     return () => observer.disconnect();
   }, []);
 
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+  const updatePointer = (event: React.PointerEvent<HTMLDivElement>) => {
     if (reducedMotion || !isVisible) return;
     const rect = event.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     pointerTarget.current = {
       x: Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1)),
       y: Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1)),
+    };
+    invalidateRef.current?.();
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    updatePointer(event);
+    if (event.pointerType === "touch") {
+      touchStart.current = { x: event.clientX, y: event.clientY };
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    updatePointer(event);
+    if (event.pointerType !== "touch" || reducedMotion || !isVisible) return;
+    const dx = event.clientX - touchStart.current.x;
+    const dy = event.clientY - touchStart.current.y;
+    touchStart.current = { x: event.clientX, y: event.clientY };
+    touchRotation.current = {
+      x: Math.max(-1.2, Math.min(1.2, touchRotation.current.x + dy * 0.012)),
+      y: Math.max(-1.2, Math.min(1.2, touchRotation.current.y + dx * 0.012)),
     };
     invalidateRef.current?.();
   };
@@ -120,9 +146,10 @@ export function HeroScene() {
   return (
     <div
       ref={containerRef}
+      onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative h-full w-full touch-pan-y select-none"
+      className="relative h-full w-full touch-none select-none"
       aria-hidden="true"
     >
       <Canvas
@@ -141,6 +168,7 @@ export function HeroScene() {
         <directionalLight position={[-4, -2, 2]} intensity={0.75} color="#22E58A" />
         <InstrumentSculpture
           pointerTarget={pointerTarget}
+          touchRotation={touchRotation}
           reducedMotion={reducedMotion}
           isVisible={isVisible}
         />

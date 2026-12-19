@@ -67,6 +67,7 @@ export const projects: Project[] = [
     },
     category: "mobile",
     role: "Android Offline-First App",
+    liveUrl: "https://github.com/FallinVanjava/DompetKu/releases/download/v1.0.0/app-release.apk",
     stack: ["Flutter", "Dart", "Material 3", "Riverpod", "go_router", "Drift", "SQLite", "Android Keystore"],
     repoUrl: "https://github.com/FallinVanjava/DompetKu",
     summary: {
@@ -103,6 +104,7 @@ export const projects: Project[] = [
     },
     category: "mobile",
     role: "Android & iOS App",
+    liveUrl: "https://github.com/FallinVanjava/todoo.apk/releases/download/v1.0.0/Todoo.apk",
     stack: ["Flutter", "Dart", "Supabase", "SharedPreferences", "provider"],
     repoUrl: "https://github.com/FallinVanjava/todoo.apk",
     summary: {

@@ -39,12 +39,39 @@ export function CommandSearch() {
     setOpen(true);
   };
 
-  const closeModal = () => {
-    setOpen(false);
-    setQuery("");
+  const restoreFocus = () => {
     requestAnimationFrame(() => {
       previousFocusRef.current?.focus();
     });
+  };
+
+  const closeModal = () => {
+    setOpen(false);
+    setQuery("");
+    restoreFocus();
+  };
+
+  // Keep Tab / Shift+Tab inside the dialog while it is open.
+  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") return;
+    const dialog = event.currentTarget;
+    const focusables = dialog.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+    if (!dialog.contains(active)) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
   };
 
   useEffect(() => {
@@ -57,11 +84,14 @@ export function CommandSearch() {
             return true;
           }
           setQuery("");
+          restoreFocus();
           return false;
         });
       } else if (event.key === "Escape" && open) {
         event.preventDefault();
-        closeModal();
+        setOpen(false);
+        setQuery("");
+        restoreFocus();
       }
     };
 
@@ -124,6 +154,7 @@ export function CommandSearch() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={FAST_TRANSITION}
+            onKeyDown={handleDialogKeyDown}
             className="relative z-10 flex max-h-[75svh] w-full max-w-xl flex-col overflow-hidden border border-border-subtle bg-bg-canvas shadow-2xl"
           >
             <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3">

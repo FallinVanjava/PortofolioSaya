@@ -70,8 +70,9 @@ export function Navbar() {
             type="button"
             onClick={() => setLang(lang === "id" ? "en" : "id")}
             aria-label={ui.nav.switchLang[lang]}
-            className="hover-surface inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-sm border border-border-subtle bg-bg-surface px-3 py-2 font-mono text-xs text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary transition-colors duration-150"
-            style={{ color: isEN ? "#ED8936" : undefined }}
+            className={`hover-surface inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-sm border border-border-subtle bg-bg-surface px-3 py-2 font-mono text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary transition-colors duration-150 ${
+              isEN ? "text-led-amber" : "text-text-primary"
+            }`}
           >
             {isEN ? (
               <>
