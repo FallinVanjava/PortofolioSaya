@@ -169,6 +169,43 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "pengingat-tugas",
+    title: "Pengingat Tugas",
+    tagline: {
+      id: "Aplikasi pengingat tugas harian dengan Smart Alarm Engine, nada MP3 kustom, login biometrik, dan kalender interaktif.",
+      en: "Daily task reminder app with Smart Alarm Engine, custom MP3 ringtones, biometric login, and interactive calendar.",
+    },
+    category: "mobile",
+    role: "Android & iOS App",
+    liveUrl: "https://pengingat-tugas-eight.vercel.app/pengingat-tugas.apk",
+    stack: ["Flutter", "Dart", "Material 3", "local_auth", "crypto", "Hive", "flutter_local_notifications", "audioplayers", "table_calendar", "shared_preferences", "provider"],
+    repoUrl: "https://github.com/FallinVanjava/pengingat-tugas.apk",
+    summary: {
+      id: "Aplikasi pengingat tugas harian untuk pelajar, mahasiswa, dan profesional. Dilengkapi Smart Alarm Engine dengan 8 lapisan fallback agar alarm tetap berbunyi saat perangkat terkunci atau tidur, nada dering MP3 kustom dari galeri, login biometrik (sidik jari / Face ID), enkripsi password SHA-256, dan kalender interaktif berbahasa Indonesia. Dirilis sebagai APK Android.",
+      en: "Daily task reminder app for students and professionals. Smart Alarm Engine with an 8-layer fallback so alarms still ring when the device is locked or sleeping, custom MP3 ringtones from the gallery, biometric login (fingerprint / Face ID), SHA-256 password encryption, and an interactive Indonesian calendar. Released as an Android APK.",
+    },
+    problem: {
+      id: "Pengguna sering melewati batas waktu tugas karena lupa deadline dan alarm pengingat mati akibat manajemen baterai agresif pada Android modern.",
+      en: "Users often miss task deadlines because they forget due dates and reminder alarms are killed by aggressive battery management on modern Android devices.",
+    },
+    solution: {
+      id: "Membangun aplikasi Flutter offline-first dengan Smart Alarm Engine (8-tingkat fallback, Full Screen Intent, Exact Alarm), nada MP3 kustom dengan live preview, login biometrik, dan enkripsi SHA-256.",
+      en: "Built an offline-first Flutter app with Smart Alarm Engine (8-level fallback, Full Screen Intent, Exact Alarm), custom MP3 ringtones with live preview, biometric login, and SHA-256 encryption.",
+    },
+    decisions: {
+      id: [
+        "Smart Alarm Engine menggunakan 8 lapisan fallback untuk menjamin alarm berbunyi meskipun sistem Android membatasi aplikasi latar belakang",
+        "Data disimpan lokal menggunakan Hive dan dienkripsi SHA-256 untuk keamanan password",
+        "Login biometrik via local_auth untuk akses cepat dan aman",
+      ],
+      en: [
+        "Smart Alarm Engine uses an 8-layer fallback to guarantee alarms ring even when Android restricts background apps",
+        "Data stored locally using Hive with SHA-256 encryption for password security",
+        "Biometric login via local_auth for fast and secure access",
+      ],
+    },
+  },
 ];
 
 // hanya kategori yang benar-benar punya proyek; tambahkan saat proyeknya masuk

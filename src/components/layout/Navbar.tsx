@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Search, Moon, Sun } from "lucide-react";
+import { Search } from "lucide-react";
 import { profile } from "@/data/profile";
 import { useLang, ui } from "@/lib/i18n";
 import { CommandSearch } from "@/components/portfolio/CommandSearch";
@@ -74,17 +74,7 @@ export function Navbar() {
               isEN ? "text-led-amber" : "text-text-primary"
             }`}
           >
-            {isEN ? (
-              <>
-                <Sun className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">EN</span>
-              </>
-            ) : (
-              <>
-                <Moon className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">ID</span>
-              </>
-            )}
+            <span aria-hidden="true">{isEN ? "EN" : "ID"}</span>
           </button>
         </nav>
       </header>

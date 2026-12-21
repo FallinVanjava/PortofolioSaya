@@ -177,9 +177,10 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  download={project.slug === "pengingat-tugas" ? "pengingat-tugas.apk" : undefined}
                   className="hover-surface inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 border border-border-subtle bg-bg-canvas px-4 py-2.5 text-sm font-medium text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
                 >
-                  <span>{ui.projects.liveDemo[lang]}</span>
+                  <span>{["pengingat-tugas", "dompetku", "todoo"].includes(project.slug) ? (lang === "id" ? "Unduh APK" : "Download APK") : ui.projects.liveDemo[lang]}</span>
                   <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
                 </a>
               )}

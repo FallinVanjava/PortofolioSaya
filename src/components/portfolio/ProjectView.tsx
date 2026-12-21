@@ -61,9 +61,10 @@ export function ProjectView({ project }: ProjectViewProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                download={project.slug === "pengingat-tugas" ? "pengingat-tugas.apk" : undefined}
                 className="led-bg inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 bg-accent-primary px-5 py-2.5 text-sm font-medium text-accent-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
               >
-                <span>{ui.projects.liveDemo[lang]}</span>
+                <span>{["pengingat-tugas", "dompetku", "todoo"].includes(project.slug) ? (lang === "id" ? "Unduh APK" : "Download APK") : ui.projects.liveDemo[lang]}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             )}
